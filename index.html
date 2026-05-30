@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXA - Member Kit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f39c12;
+            --dark: #1a1a1a;
+            --light: #ffffff;
+            --gray: #f4f4f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--gray);
+            color: var(--dark);
+        }
+
+        header {
+            background-color: var(--dark);
+            color: var(--light);
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 5px solid var(--primary);
+        }
+
+        header h1 {
+            letter-spacing: 3px;
+            font-size: 2rem;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Navigasi Tab */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            background: var(--dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: none;
+            color: var(--light);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 10px;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card Style */
+        .card {
+            background: var(--light);
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            background: var(--primary);
+            color: var(--light);
+            padding: 12px 15px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-body {
+            padding: 15px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .btn-copy {
+            background: var(--dark);
+            color: var(--light);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+
+        .btn-copy:active {
+            transform: scale(0.95);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e67e22;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>NEXA DIGITAL</h1>
+    <p>Pusat Bimbingan & Senjata Jualan Member</p>
+</header>
+
+<div class="nav-tabs">
+    <button class="tab-btn active" onclick="openTab('qna')">CARA BALES CHAT</button>
+    <button class="tab-btn" onclick="openTab('caption')">CAPTION PROMOSI</button>
+</div>
+
+<div class="container">
+    <div id="qna" class="content-section active">
+        <div class="card">
+            <div class="card-header">1. Jualan Produk Apa? <button class="btn-copy" onclick="copyText('txt1')">Salin</button></div>
+            <div class="card-body" id="txt1">Produk yang kita jual adalah Paket Bisnis Digital (Digital Kit), Kak. Isinya lengkap banget: Database Konten, Ilmu Marketing, dan Hak Jual Ulang. Jadi kakak jualan "Alat & Ilmu" biar orang lain juga bisa punya penghasilan tambahan. Modalnya sekali, untungnya 100% milik kakak selamanya!</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">2. Cara Kerjanya Gimana? <button class="btn-copy" onclick="copyText('txt2')">Salin</button></div>
+            <div class="card-body" id="txt2">Cara kerjanya gampang banget kok, kita cuma promosi-promosiin doang bahan promosi udah ada di grup, kerjanya lewat hp, sambil rebahan lagi hehe, simple banget bukan cara kerjanya! Udah simple hasilnya sangat memuaskan lagi, kapan lagi ada bisnis kayak gini. 🤩</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">3. Masih Ragu / Gak Bisa Bisnis? <button class="btn-copy" onclick="copyText('txt3')">Salin</button></div>
+            <div class="card-body" id="txt3">Tenang ya kak, jika ada kemauan pasti ada jalan, di bisnis ini kita full bimbingan ya kak diajarin dari 0-sampai benar-benar berpenghasilan dan sukses, belajarnya juga sangat-sangat mudah kok, 10 menit belajar kelar. Bisnisnya sangat mudah ga ribet, makanya ayo dari sekarang belajar berbisnis mumpung harga promo!</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">4. Penghasilan Perhari? <button class="btn-copy" onclick="copyText('txt4')">Salin</button></div>
+            <div class="card-body" id="txt4">Potensi penghasilan 300ribu - 1juta perhari! 💸</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">5. Gak Punya ATM? <button class="btn-copy" onclick="copyText('txt5')">Salin</button></div>
+            <div class="card-body" id="txt5">Di bisnis ini ga harus punya atm karena kebanyakan yang join masih pelajar, itu tidak masalah, nanti akan diajarkan cara cairkan uang setelah join dan tentunya sangat gampang. 👌</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">6. Harga Join Sekarang? <button class="btn-copy" onclick="copyText('txt6')">Salin</button></div>
+            <div class="card-body" id="txt6">Untuk sekarang masih 48rb✅ untuk beberapa orang lagi. "Slot promonya terbatas". Harga normal 200rb❌</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">7. Ada Pembayaran Lagi Gak? <button class="btn-copy" onclick="copyText('txt7')">Salin</button></div>
+            <div class="card-body" id="txt7">Jelas kedepannya tidak ada pembayaran lagi, kamu cukup bayar sekali aja uang joinnya. Mantap ga! 😊 Nanti setelah itu kamu tinggal kutip uang aja hehe 🤩</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">8. Berlaku Sampai Kapan? <button class="btn-copy" onclick="copyText('txt8')">Salin</button></div>
+            <div class="card-body" id="txt8">Bisnis ini berlaku seumur hidup/selamanya! Bisa kebayang ga kalau penghasilan jutaan tiap hari seumur hidup? Auto jadi anak kebanggaan orang tua, bisa beli apa aja yang kita mau pokoknya! Suksesmu kamu yang jemput! 🤩</div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">9. Ini Nipu Gak? <button class="btn-copy" onclick="copyText('txt9')">Salin</button></div>
+            <div class="card-body" id="txt9">Kalau ini nipu ga mungkin seleb promosikan bisnis ini. Udah banyak yang join, bukan puluhan tapi ribuan member. Cek aja komentar di IG saya, isinya pada pengen join semua! Kalau ragu boleh cek sorotan IG kita ya 🤪</div>
+        </div>
+    </div>
+
+    <div id="caption" class="content-section">
+        <div class="badge">SOFT SELLING</div>
+        <div class="card">
+            <div class="card-header">Pancingan Story WA <button class="btn-copy" onclick="copyText('cap1')">Salin</button></div>
+            <div class="card-body" id="cap1">Cuma modal jempol sama rebahan, tapi saldo nambah terus. Ada yang mau tau caranya? Klik link di bio ya! 🔥</div>
+        </div>
+
+        <div class="badge">HARD SELLING</div>
+        <div class="card">
+            <div class="card-header">Promo Slot Terbatas <button class="btn-copy" onclick="copyText('cap2')">Salin</button></div>
+            <div class="card-body" id="cap2">PROMO JOIN NEXA! Cuma Rp 48rb aja udah bisa dapet lisensi bisnis seumur hidup. Full bimbingan & konten harian. Minat? Balas 'MAU' sekarang!</div>
+        </div>
+
+        <div class="badge">TESTIMONI</div>
+        <div class="card">
+            <div class="card-header">Caption Bukti Transfer <button class="btn-copy" onclick="copyText('cap3')">Salin</button></div>
+            <div class="card-body" id="cap3">Alhamdulillah, pecah telur lagi! Member baru tadi pagi join, sorenya udah dapet transferan. Di NEXA mah emang semudah itu kalau mau praktek! 🔥</div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 NEXA DIGITAL GROUP<br>Tinggal Tiru, Salin, & Posting.</p>
+</footer>
+
+<script>
+    function openTab(tabName) {
+        var i;
+        var x = document.getElementsByClassName("content-section");
+        var btns = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < x.length; i++) {
+            x[i].style.display = "none";
+            btns[i].classList.remove("active");
+        }
+        document.getElementById(tabName).style.display = "block";
+        event.currentTarget.classList.add("active");
+    }
+
+    function copyText(elementId) {
+        var text = document.getElementById(elementId).innerText;
+        var elem = document.createElement("textarea");
+        document.body.appendChild(elem);
+        elem.value = text;
+        elem.select();
+        document.execCommand("copy");
+        document.body.removeChild(elem);
+        alert("Teks berhasil disalin!");
+    }
+</script>
+
+</body>
+</html>
